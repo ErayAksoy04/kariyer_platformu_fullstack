@@ -1,0 +1,22 @@
+respondent_id,feature,functional_score,dysfunctional_score
+1,Rubrik Bazlı AI Puanlama,5,1
+2,Rubrik Bazlı AI Puanlama,5,2
+3,Rubrik Bazlı AI Puanlama,5,1
+4,Rubrik Bazlı AI Puanlama,4,2
+5,Rubrik Bazlı AI Puanlama,5,3
+6,Oyunlaştırma (XP / Rozet),5,2
+7,Oyunlaştırma (XP / Rozet),5,1
+8,Oyunlaştırma (XP / Rozet),4,2
+9,Oyunlaştırma (XP / Rozet),5,2
+10,Oyunlaştırma (XP / Rozet),4,3
+11,Üniversite Takibi & Portföy,5,1
+12,Üniversite Takibi & Portföy,5,2
+13,Üniversite Takibi & Portföy,4,1
+14,Üniversite Takibi & Portföy,4,3
+15,Şirket Vakaları & Aday Keşfi,5,2
+16,Şirket Vakaları & Aday Keşfi,5,1
+17,Şirket Vakaları & Aday Keşfi,4,3
+18,Şirket Vakaları & Aday Keşfi,4,2
+19,Kademeli AI İpucu Asistanı,5,2
+20,Kademeli AI İpucu Asistanı,4,3
+21,Kademeli AI İpucu Asistanı,4,2

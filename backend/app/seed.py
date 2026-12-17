@@ -1,0 +1,165 @@
+"""Başlangıç örnek vaka seti, 0-5 rubrik kriterleri ve demo kullanıcı verileri."""
+
+from app.schemas import CaseSchema, HintSchema, RubricCriterionSchema
+
+
+def get_seed_cases() -> list[CaseSchema]:
+    return [
+        CaseSchema(
+            id="case-fintech-queue",
+            title="FinTech Ödeme Gecikmesi ve Asenkron Kuyruk Mimarisi",
+            category="Yazılım & Mimari",
+            difficulty="İleri",
+            xp_reward=450,
+            is_sponsored=True,
+            sponsor_company="PayCore Finans",
+            summary="Kampanya saatlerinde 4.500 RPS alan ödeme API'sindeki %14 zaman aşımını asenkron kuyruk ve idempotency ile çözün.",
+            description="PayCore Finans ödeme geçidi normalde 250 RPS trafik alırken kampanya piklerinde 4.500 RPS'e çıkıyor. Senkron POS çağrıları nedeniyle p95 gecikmesi 4.8 sn'ye fırlıyor ve çift çekim riski oluşuyor. p95 < 250 ms ve sıfır çift çekim hedefleyen mimariyi tasarlayın.",
+            goals=[
+                "FastAPI Async + Redis/Celery veya Kafka ile 202 Accepted kuyruk akışı tasarlayın.",
+                "Idempotency-Key ve atomik durum makinesi ile çift çekimi önleyin.",
+                "Exponential Backoff, Circuit Breaker ve Dead Letter Queue (DLQ) ekleyin.",
+                "p95, hata oranı ve maliyet trade-off analizini sunun.",
+            ],
+            rubric=[
+                RubricCriterionSchema(
+                    id="r1",
+                    name="Mimari & Asenkron Tasarım",
+                    weight_pct=30,
+                    description="API-kuyruk ayrımı, 202 yanıtı, stateless yatay ölçekleme.",
+                    keywords=["kuyruk", "asenkron", "async", "202", "worker", "redis", "celery", "kafka", "yatay", "stateless"],
+                ),
+                RubricCriterionSchema(
+                    id="r2",
+                    name="Veri Tutarlılığı & Idempotency",
+                    weight_pct=25,
+                    description="Çift çekim önleme, unique idempotency key ve durum makinesi.",
+                    keywords=["idempotency", "çift çekim", "transaction", "atomik", "durum", "state", "unique", "kilit"],
+                ),
+                RubricCriterionSchema(
+                    id="r3",
+                    name="Hata Yönetimi & Dayanıklılık",
+                    weight_pct=25,
+                    description="Retry, exponential backoff, DLQ, circuit breaker ve rate limit.",
+                    keywords=["dlq", "dead letter", "retry", "backoff", "circuit breaker", "rate limit", "backpressure", "timeout"],
+                ),
+                RubricCriterionSchema(
+                    id="r4",
+                    name="Metrikler & Trade-off Analizi",
+                    weight_pct=20,
+                    description="p95 gecikme, SLO hedefleri ve tutarlılık/maliyet dengesi.",
+                    keywords=["p95", "slo", "metrik", "gecikme", "latency", "trade-off", "maliyet", "ms", "%"],
+                ),
+            ],
+            hints=[
+                HintSchema(level=1, title="1. Kademe · Kavramsal Çerçeve", xp_cost=0, text="İstemciyi POS yanıtı için bekletmek yerine isteği kuyruğa alıp anında HTTP 202 Accepted + task_id dönün."),
+                HintSchema(level=2, title="2. Kademe · Güvenlik & Tutarlılık", xp_cost=15, text="Tekrar gönderimlerde çift çekimi engellemek için Idempotency-Key ve başarısız işler için Exponential Backoff + DLQ kullanın."),
+                HintSchema(level=3, title="3. Kademe · Çözüm İskeleti", xp_cost=30, text="4 başlıkta yazın: (1) 202 Kuyruk Akışı, (2) Idempotency & State Machine, (3) Circuit Breaker & DLQ, (4) p95 SLO & Trade-off."),
+            ],
+        ),
+        CaseSchema(
+            id="case-ecommerce-churn",
+            title="E-Ticaret Sepet Terk Oranını %18 Azaltma Stratejisi",
+            category="Ürün & Strateji",
+            difficulty="Orta",
+            xp_reward=350,
+            is_sponsored=True,
+            sponsor_company="TrendSepet",
+            summary="Mobil ödeme adımındaki %71 sepet terk oranını 2 sprintlik ürün yol haritası ve A/B test planıyla düşürün.",
+            description="TrendSepet mobil uygulamasında sepet-ödeme dönüşümü %35'ten %29'a düştü. Geç gösterilen kargo ücreti ve uzun adres formu ana sürtünme noktaları. 2 sprintlik mühendislik kapasitesiyle çözüm kurgulayın.",
+            goals=[
+                "Huni (funnel) kayıp noktalarını segmentlere göre ayrıştırın.",
+                "RICE/ICE ile 2 sprintlik hızlı kazanım yol haritası oluşturun.",
+                "Birincil ve guardrail metriklerle A/B test hipotezi tanımlayın.",
+                "Kargo teşviklerinin brüt kâr marjı riskini analiz edin.",
+            ],
+            rubric=[
+                RubricCriterionSchema(
+                    id="r1",
+                    name="Kök Neden & Huni Analizi",
+                    weight_pct=25,
+                    description="Ödeme adımlarındaki sürtünme ve segment bazlı kayıp analizi.",
+                    keywords=["funnel", "huni", "kargo", "ödeme", "adres", "sürtünme", "segment", "dönüşüm"],
+                ),
+                RubricCriterionSchema(
+                    id="r2",
+                    name="Önceliklendirme & Yol Haritası",
+                    weight_pct=25,
+                    description="RICE/ICE önceliklendirmesi ve 2 sprintlik gerçekçi kapsam.",
+                    keywords=["rice", "ice", "sprint", "öncelik", "yol haritası", "tek tık", "efor", "etki"],
+                ),
+                RubricCriterionSchema(
+                    id="r3",
+                    name="A/B Test & Ölçümleme",
+                    weight_pct=25,
+                    description="Hipotez, kontrol/deney grubu, guardrail metrikler.",
+                    keywords=["a/b", "hipotez", "kontrol", "guardrail", "metrik", "aov", "%", "dönüşüm"],
+                ),
+                RubricCriterionSchema(
+                    id="r4",
+                    name="İş Etkisi & Marj Riski",
+                    weight_pct=25,
+                    description="Brüt kâr marjı, eşik stratejisi ve operasyonel trade-off.",
+                    keywords=["marj", "kâr", "maliyet", "risk", "trade-off", "eşik", "gelir", "ltv"],
+                ),
+            ],
+            hints=[
+                HintSchema(level=1, title="1. Kademe · Kavramsal Çerçeve", xp_cost=0, text="Sepet, adres ve kart ekranlarındaki düşüşü ayrı ölçüp RICE skoru en yüksek sürtünmeyi ilk sprinte alın."),
+                HintSchema(level=2, title="2. Kademe · Guardrail Metrik", xp_cost=15, text="A/B testinde dönüşüm artışının yanında AOV (ortalama sepet tutarı) ve net marjı guardrail metrik olarak izleyin."),
+                HintSchema(level=3, title="3. Kademe · Çözüm İskeleti", xp_cost=30, text="1) Funnel Analizi, 2) RICE 2-Sprint Planı, 3) A/B Test Tasarımı, 4) Marj ve Risk Dengesi."),
+            ],
+        ),
+        CaseSchema(
+            id="case-flash-sale-db",
+            title="Yüksek Trafikli Flash Sale Veri Tabanı Darboğazı (Yarışma)",
+            category="Yazılım & Mimari",
+            difficulty="İleri",
+            xp_reward=500,
+            is_sponsored=True,
+            sponsor_company="PayCore Finans · Yarışma",
+            is_competition=True,
+            summary="10.000 eşzamanlı kullanıcı ve 500 stoklu flash sale anında aşırı satışı (overselling) ve PostgreSQL kilitlenmesini önleyin.",
+            description="Haftalık vaka yarışması! 500 adetlik indirimli ürüne 10.000 eşzamanlı istek geldiğinde PostgreSQL satır kilitleri tükeniyor ve 538 adet satılıyor. Redis Lua + TTL rezervasyon + ZSET mimarisiyle sıfır oversell sağlayın.",
+            goals=[
+                "Redis atomik Lua script / DECR ile overselling=0 garantisi verin.",
+                "TTL tabanlı geçici stok rezervasyonu ve asenkron sipariş yazımı kurun.",
+                "Redis ZSET bekleme sırası ve rate limiting ile DB bağlantı havuzunu koruyun.",
+                "Redis-PostgreSQL uzlaştırma (reconciliation) planını tanımlayın.",
+            ],
+            rubric=[
+                RubricCriterionSchema(
+                    id="r1",
+                    name="Atomik Stok Kontrolü",
+                    weight_pct=30,
+                    description="Redis DECR/Lua ile atomik stok düşümü ve race condition engelleme.",
+                    keywords=["redis", "lua", "atomik", "decr", "stok", "oversell", "race condition", "kilit"],
+                ),
+                RubricCriterionSchema(
+                    id="r2",
+                    name="Rezervasyon & TTL Akışı",
+                    weight_pct=25,
+                    description="Ödeme süresi dolunca stoğu geri bırakma ve asenkron kuyruk.",
+                    keywords=["rezervasyon", "ttl", "expire", "iade", "kuyruk", "asenkron", "worker"],
+                ),
+                RubricCriterionSchema(
+                    id="r3",
+                    name="Trafik Sönümleme & ZSET",
+                    weight_pct=25,
+                    description="Rate limit, Redis ZSET sıralama ve PostgreSQL koruması.",
+                    keywords=["zset", "rate limit", "bekleme", "connection pool", "postgresql", "cdn"],
+                ),
+                RubricCriterionSchema(
+                    id="r4",
+                    name="Dayanıklılık & Uzlaştırma",
+                    weight_pct=20,
+                    description="AOF persistence, çökme senaryosu ve reconciliation job.",
+                    keywords=["uzlaştırma", "reconciliation", "aof", "persist", "hata", "p95", "metrik"],
+                ),
+            ],
+            hints=[
+                HintSchema(level=1, title="1. Kademe · Kavramsal Çerçeve", xp_cost=0, text="10.000 isteği PostgreSQL satır kilidine göndermek yerine bellek içi Redis Lua script ile atomik stok düşümü yapın."),
+                HintSchema(level=2, title="2. Kademe · Rezervasyon İpucu", xp_cost=15, text="Ödemeyi 5 dakikada tamamlamayan kullanıcıların stoğunu TTL süresi bitiminde otomatik geri ekleyin."),
+                HintSchema(level=3, title="3. Kademe · Çözüm İskeleti", xp_cost=30, text="1) Redis Lua Atomik Stok, 2) TTL Rezervasyon + Asenkron DB, 3) ZSET & Rate Limit, 4) Uzlaştırma."),
+            ],
+        ),
+    ]
